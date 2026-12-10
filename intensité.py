@@ -20,6 +20,8 @@ else:
 		except ValueError:
 			pas = int(input("\n\tErreur de typage !! Entrez une valeur entière pour le pas: "))
 		sys.argv[2] = pas
+while pas < 0:
+	pas = int(input("\n\tErreur !! Entrer une valeur positive pour le pas: "))
 
 longueur_onde = [] #Contient ttes les longueurs d'onde
 intensité = [] #Toute les intensités
@@ -31,9 +33,7 @@ fichier = open(fichier,"r")
 
 #Boucle pour ignorer les commentaires dans le fichier
 for ligne in fichier:
-	if re.match("^#|>",ligne):
-		continue
-	else:
+	if not re.match("^#|>",ligne): # if .... else contracté
 		res = re.match(r"([^ ]+)\s+([^ ]+)",ligne)
 		longueur_onde.append(float(res.group(1)))
 		intensité.append(float(res.group(2)))

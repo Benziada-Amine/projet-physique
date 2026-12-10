@@ -24,7 +24,9 @@ def recherche(longueur_onde,intensité):
 		a = borne_sup
 		borne_sup = borne_inf
 		borne_inf = a
-
+	if borne_inf < min(longueur_onde) or borne_sup > max(longueur_onde):
+		print("\n\tValeur non prise en compte")
+		exit(1)
 	plt.plot(longueur_onde,intensité,'r')
 	plt.xlim(borne_inf,borne_sup)
 	#plt.ylim(-40,3000)
