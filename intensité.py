@@ -55,7 +55,7 @@ for i in range(len(longueur_onde)):
 if len(cle_fenetre) > 0:
 	données[tuple(cle_fenetre)] = intensité_fenetre.copy()
 
-#Ajout des statistiques demandées
+# Ajout des statistiques demandées
 for clef, valeurs in données.items():
 	données[clef] = {} #Sous dictionnaire
 	données[clef]["intensités"] = valeurs
