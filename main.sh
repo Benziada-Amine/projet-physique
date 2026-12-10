@@ -1,20 +1,20 @@
 #!/bin/bash
 
-read -p "Entrez le nom du fichier de données .txt: " fichier
-read -p "Entrez la valeur du pas entre toutes ses valeurs : " pas
-if [ -e "$fichier" ] && [ -f  "$fichier" ]
+read -p "Enter the name of the .txt data file : " file
+read -p "Enter the step value between all its values : " step
+if [ -e "$file" ] && [ -f  "$file" ]
 then
-	if [ ! -s "$fichier" ]
+	if [ ! -s "$file" ]
 	then 
-		echo "Erreur : Fichier $fichier illisible"
+		echo "Error : File $file unreadable"
 	fi
 	
-	if [ -s "$fichier" ]
+	if [ -s "$file" ]
 	then
-		python3 intensité.py $fichier $pas
+		python3 intensity.py $file $step
 	else
-		echo "Erreur : Fichier $fichier vide"
+		echo "Error : File $file empty"
 	fi
 else
-	echo "Erreur: Fichier $fichier introuvable"
+	echo "Error : File $file not found"
 fi
