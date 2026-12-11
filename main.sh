@@ -4,7 +4,7 @@ read -p "Enter the name of the .txt data file : " file
 read -p "Enter the step value between all its values : " step
 if [ -e "$file" ] && [ -f  "$file" ]
 then
-	if [ ! -s "$file" ]
+	if [ ! -r "$file" ]
 	then 
 		echo "Error : File $file unreadable"
 	fi
