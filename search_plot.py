@@ -46,4 +46,12 @@ def search(wavelength,intensity):
 	plt.xlabel(r'$\lambda \mathrm{(nm)}$')
 	plt.yticks([])
 	plt.title('')
+	
+	# Display intensities as rays
+	plt.figure(3)
+	plt.xlim(lower_bound,upper_bound)
+	plt.pcolormesh(wavelength, [1, 0], [intensity, intensity])
+	plt.colorbar(label="Intensity (counts)", location='left', pad=0.02)
+	plt.xlabel(r'$\lambda \mathrm{(nm)}$')
+	plt.yticks([])
 	plt.show()
