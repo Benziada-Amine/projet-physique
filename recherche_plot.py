@@ -1,3 +1,5 @@
+#!/bin/python3
+
 import matplotlib.pyplot as plt
 import os
 import re
@@ -29,10 +31,10 @@ def recherche(longueur_onde,intensité):
 		exit(1)
 	plt.plot(longueur_onde,intensité,'r')
 	plt.xlim(borne_inf,borne_sup)
-	#plt.ylim(-40,3000)
-	#plt.grid()
 	plt.xlabel(r'$\lambda \mathrm{(nm)}$')
 	plt.ylabel("intensités(coups)")
 	plt.title("Courbe des intensités en fonction des longueurs d'onde")
 	plt.legend()
 	plt.show()
+	print("Affichons ce spectre autrement... en vrai (avec les couleurs)")
+	
