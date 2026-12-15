@@ -11,10 +11,14 @@ then
 	
 	if [ -s "$file" ]
 	then
+		# if step <= 10 par exemple
 		python3 intensity.py $file $step
+
 	else
 		echo "Error : File $file empty"
 	fi
 else
 	echo "Error : File $file not found"
 fi
+
+# changer le pas ici
