@@ -18,7 +18,7 @@ else:
 	while True :
 		try:
 			step = int(val)
-			if step < 0 :
+			if step <= 0 :
 				val = input("\n\tError : Enter a positive value for the step : ")
 				continue
 			break
@@ -27,8 +27,6 @@ else:
 
 wavelength = [] # All wavelengths
 intensity = [] # All intensities
-window_key = [] # Key of the dictionary (window) containing the grouped wavelength values
-window_intensity = [] # Values linked to each window
 
 data = {} # Library that will contain the max, min, avg...
 file = open(file, "r")
@@ -44,19 +42,21 @@ for line in file :
 file.close()
 
 # Data grouping into several windows
-start = 0
-for i in range(len(wavelength)) :
 
-	if wavelength[i] - wavelength[start] > step :
+window_key = [wavelength[0]] # Key of the dictionary (window) containing the grouped wavelength values
+window_intensity = [intensity[0]] # Values linked to each window
+
+for i in range(1, len(wavelength)) :
+
+	if wavelength[i] - window_key[0] > step :
 		data[tuple(window_key)] = window_intensity.copy()
 		window_key.clear()
 		window_intensity.clear()
-		start = i
 
 	window_key.append(wavelength[i])
 	window_intensity.append(intensity[i])
-# premier tour vide à changer start à 1 , range 1?
-# on prend la première valeur on mettant [0] au lieu de [i]
+
+
 if len(window_key) > 0 :
 	data[tuple(window_key)] = window_intensity.copy()
 
