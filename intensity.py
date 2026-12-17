@@ -10,20 +10,16 @@ if len(sys.argv) < 2 :
 	sys.exit(1)
 
 file = sys.argv[1]
-
-if len(sys.argv) == 2 :
-	step = 10
-else:
-	val = sys.argv[2]
-	while True :
-		try:
-			step = int(val)
-			if step <= 0 :
-				val = input("\n\tError : Enter a positive value for the step : ")
-				continue
-			break
-		except ValueError :
-			val = input("\n\tTypeError : Enter an integer value for the step : ")
+val = sys.argv[2]
+while True :
+	try:
+		step = int(val)
+		if step <= 0 :
+			val = input("\n\tError : Enter a positive value for the step : ")
+			continue
+		break
+	except ValueError :
+		val = input("\n\tTypeError : Enter an integer value for the step : ")
 
 wavelength = [] # All wavelengths
 intensity = [] # All intensities
