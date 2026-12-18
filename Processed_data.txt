@@ -1,4 +1,4 @@
-# Data sorted and indexed into windows with a step of 10
+# Data sorted and indexed into windows with a step of 10.0
 # Column 1 : Wavelength (nm)	Column 2 : Intensity (counts)
 339.67	0.0
 340.05	-7.0
