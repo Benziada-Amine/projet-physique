@@ -1,6 +1,6 @@
 #!/bin/bash
 
-read -p "Enter the name of the .txt data file : " file
+read -e -p "Enter the name of the .txt data file : " file
 read -p "Enter the step value : " step
 
 if [ -e "$file" ] && [ -f  "$file" ] ; then
