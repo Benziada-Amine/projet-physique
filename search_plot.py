@@ -37,7 +37,7 @@ def search(wavelength,intensity) :
 	plt.colorbar(label="Intensity (counts)", location='left', pad=0.02)
 	plt.xlabel(r'$\lambda \mathrm{(nm)}$')
 	plt.yticks([])
-	plt.title('')
+	plt.title(r'Scatter plot of $I = \mathrm{f(\lambda)}$')
 	
 	# Display intensities as rays
 	plt.figure(2)
@@ -46,4 +46,5 @@ def search(wavelength,intensity) :
 	plt.colorbar(label="Intensity (counts)", location='left', pad=0.02)
 	plt.xlabel(r'$\lambda \mathrm{(nm)}$')
 	plt.yticks([])
+	plt.title(r'Color mesh plot of $I = \mathrm{f(\lambda)}$')
 	plt.show()
