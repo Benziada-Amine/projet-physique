@@ -10,16 +10,21 @@ if len(sys.argv) < 2 :
 	sys.exit(1)
 
 file = sys.argv[1]
-val = sys.argv[2]
-while True :
-	try:
-		step = int(val)
-		if step <= 0 :
-			val = input("\n\tError : Enter a positive value for the step : ")
-			continue
-		break
-	except ValueError :
-		val = input("\n\tTypeError : Enter an integer value for the step : ")
+
+if len(sys.argv) == 2 :
+	step = 10
+else :
+	val = sys.argv[2]
+	while True :
+		try :
+			step = float(val)
+			if step <= 0 :
+				val = input("\n\tError : Enter a positive value for the step : ")
+				continue
+			break
+		except ValueError :
+			val = input("\n\tTypeError : Enter an integer value for the step : ")
+			
 
 wavelength = [] # All wavelengths
 intensity = [] # All intensities
@@ -29,12 +34,11 @@ file = open(file, "r")
 
 # Loop to ignore comments in the file
 for line in file :
-	if not re.match("^#|>", line): # Contracted if .... else
+	if not re.match("^#|>", line) : # Contracted if .... else
 		res = re.match(r"(\S+)\s+(\S+)", line)
-		if res:
+		if res :
 			wavelength.append(float(res.group(1)))
 			intensity.append(float(res.group(2)))
-			# redondance
 file.close()
 
 # Data grouping into several windows

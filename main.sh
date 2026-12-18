@@ -19,3 +19,4 @@ else
 	echo "Error : File '$file' not found"
 fi
 
+# mettre -q pour ignorer les messages d'erreur
