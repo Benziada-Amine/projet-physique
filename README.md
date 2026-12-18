@@ -16,17 +16,17 @@ Small Bash and Python project to read two-column spectroscopy data (`.txt`), gro
 
 ## Usage
 
-Run the Bash script:
+Run the Bash script :
 
 ```bash
 bash main.sh
 ```
 
-It asks for:
+It asks for :
 1. The `.txt` data file name (Tab autocompletion works).
 2. The step value (positive integer). If left empty, it defaults to `10`.
 
-You can also run `intensity.py` directly:
+You can also run `intensity.py` directly :
 
 ```bash
 python3 intensity.py data.txt 10
@@ -36,11 +36,11 @@ If you omit the step argument, `10` is used by default.
 
 ## Input format
 
-Plain text file with two whitespace-separated numeric columns: wavelength (nm) and intensity (counts). Comment lines starting with `#` or `>` are ignored.
+Plain text file with two whitespace-separated numeric columns : wavelength (nm) and intensity (counts). Comment lines starting with `#` or `>` are ignored.
 
 ## Output
 
 - `Processed_data.txt` containing the data split into wavelength windows with the number of points, minimum, maximum, and average intensity for each window.
-- Two Matplotlib figures over the chosen wavelength range:
+- Two Matplotlib figures over the chosen wavelength range :
   - Figure 1 : Scatter plot of intensity vs wavelength.
   - Figure 2 : Color mesh plot of intensity vs wavelength.
